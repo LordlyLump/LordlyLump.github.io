@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professionel Scooter Værksted Værktøjsliste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .category-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        .tool-card {
+            background-color: #f9fafb;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .tool-image {
+            width: 128px;
+            height: 128px;
+            border-radius: 0.5rem;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 0.5rem;
+        }
+        /* Styling til Gemini Rådgiver */
+        .advisor-container {
+            background-color: #e0f2fe;
+            border: 2px solid #38bdf8;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .advisor-output {
+            min-height: 150px;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #38bdf8;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .source-list {
+            list-style: disc;
+            margin-left: 1.5rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+<div class="container py-8">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Professionel Scooter Værksted Værktøjsliste</h1>
+        <p class="text-lg text-gray-600">Den ultimative liste: 61 individuelle værktøjer opdelt i 8 specialiserede kategorier for maksimal granularitet.</p>
+    </div>
+
+    <!-- Kategori: I. Grundlæggende Mekanisk Håndværktøj -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">I. Grundlæggende Mekanisk Håndværktøj</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Topnøglesæt" alt="Professionelt Topnøglesæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Topnøglesæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Løsning og spænding af bolte og møtrikker med høj effektivitet.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Gaffelnøglesæt" alt="Gaffelnøglesæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Gaffel- og Ringnøglesæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Fastholdelse eller spænding af møtrikker hvor toppen er utilgængelig.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Momentnøgle" alt="Momentnøgle" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Momentnøgle</h3>
+                <p class="text-sm text-gray-600">**Formål:** Sikrer at alle bolte spændes til producentens specificerede Newtonmeter (Nm).</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Unbrako" alt="Unbrakonøglesæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Unbrakonøglesæt (Hex)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Montering og demontering af bolte med indvendigt sekskantgreb.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Torxnøglesæt" alt="Torxnøglesæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Torxnøglesæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Montering og demontering af Torx-bolte, der ofte bruges på europæiske scootermærker.</p>
+            </div>
+            <!-- OPDELEDE SKRUETRÆKKERE -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Skruetrækker+Flad" alt="Fladhoved Skruetrækkersæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Skruetrækkere (Fladhoved)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Montering og demontering af skruer med lige kærv.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Skruetrækker+PH" alt="Skruetrækkersæt Phillips/Stjerne" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Skruetrækkere (Phillips/Stjerne)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Montering og demontering af krydsskruer (den almindelige stjerneform).</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Skruetrækker+JIS" alt="Skruetrækkersæt JIS" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Skruetrækkere (JIS-standard)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Afgørende for at arbejde med japanske scootere (Yamaha, Honda) uden at ødelægge skruehovederne.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Kombinationstang" alt="Kombinationstang" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Kombinationstang</h3>
+                <p class="text-sm text-gray-600">**Formål:** Universalværktøj til gribning, bukning og simpel klipning af wirer og ledninger.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Spidstang" alt="Spidstang/Langnæsetang" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Spidstang (Langnæsetang)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Præcisionsgribning og fastholdelse af små dele i trange områder.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Bidetang" alt="Bidetang/Skævbider" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Bidetang (Skævbider)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Rent og præcist klip af wirer, kabelstrips og bløde ledninger.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Låsering+Indv+Lige" alt="Låseringstang Indvendig Lige" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Låseringstang (Indv., Lige)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til ringe i huller (indvendige), hvor adgangen er direkte. Skal åbne ved tryk.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Låsering+Indv+90" alt="Låseringstang Indvendig Vinklet" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Låseringstang (Indv., Vinklet 90°)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til ringe i huller (indvendige), der sidder dybt eller bag en kant. Skal åbne ved tryk.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Låsering+Udv+Lige" alt="Låseringstang Udvendig Lige" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Låseringstang (Udvendig, Lige)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til ringe på aksler (udvendige), hvor adgangen er direkte. Skal lukke ved tryk.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Låsering+Udv+90" alt="Låseringstang Udvendig Vinklet" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Låseringstang (Udvendig, Vinklet 90°)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til ringe på aksler (udvendige), hvor ringen sidder tæt på et hus eller i en vinkel. Skal lukke ved tryk.</p>
+            </div>
+            <!-- OPDELEDE HAMMERE -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Gummihammer" alt="Gummihammer" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Gummihammer</h3>
+                <p class="text-sm text-gray-600">**Formål:** Skånsom montering af dele, der kræver fleksibilitet i slaget (f.eks. dæk eller kåber).</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Plastikhammer" alt="Plastikhammer/Død-vægt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Plastikhammer (Død-vægt)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Slagværktøj med lav rekyl til præcis montering af lejer og bøsninger uden skader.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Maskinhammer" alt="Maskinhammer" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Maskinhammer (Stål)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Hovedværktøjet til at overføre kraft, primært til at slå på dorne.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Dornesæt" alt="Dornesæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Dornesæt (Forskellige typer)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Bruges som præcist mellemled til at udstanse splittere og drive lejer ud af huset.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori: II. Specialværktøj til Motor og Drivlinje -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">II. Specialværktøj til Motor og Drivlinje</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Variatorværktøj" alt="Variatorlåseværktøj" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Variatorlåseværktøj</h3>
+                <p class="text-sm text-gray-600">**Formål:** Fastholdelse af variatoren under løsning/spænding af møtrikken.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Koblingslåseværktøj" alt="Koblingslåseværktøj" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Koblingslåseværktøj</h3>
+                <p class="text-sm text-gray-600">**Formål:** Fastholdelse af koblingsklokken under demontering og montering.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Svinghjulsaftrækker" alt="Svinghjulsaftrækker" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Svinghjulsaftrækkersæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Afmontering af svinghjulet fra krumtappen uden beskadigelse.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Krumtapværktøj" alt="Krumtap-montageværktøj" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Krumtap-montageværktøj</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til skånsomt at trække krumtappen ind i motorblokken (uden slag).</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Lejeaftrækkersæt" alt="Lejeaftrækkersæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Lejeaftrækkersæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at fjerne motorlejer og andre lejer fra sæderne.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Cylinderhoner" alt="Cylinderhoner" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Cylinderhoner</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at genoprette et korrekt krydsslibningsmønster i cylindervæggen.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Ventilfjederkompressor" alt="Ventilfjederkompressor" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Ventilfjederkompressor</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at komprimere ventilfjedre for at fjerne ventilsikringer (4-takter).
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori: III. Diagnose og Elektrisk Specialudstyr -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">III. Diagnose og Elektrisk Specialudstyr</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Multimeter" alt="Digitalt Multimeter" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Digitalt Multimeter (DMM)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Måling af spænding, strøm og modstand for fejlfinding.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Diagnose+scanner" alt="OBD-II/Diagnose-scanner" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">OBD-II/Diagnose-scanner</h3>
+                <p class="text-sm text-gray-600">**Formål:** Kommunikation med scooterens ECU for at læse/slette fejlkoder.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Strømtang" alt="Strømtang" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Strømtang (DC Clamp Meter)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Måling af strømforbrug i et kredsløb uden at afbryde ledningen.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Tændingsmicrometer" alt="Tændingsmicrometer" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Tændingsmicrometer</h3>
+                <p class="text-sm text-gray-600">**Formål:** Ekstremt præcis indstilling af tændingstidspunktet.</p>
+            </div>
+            <!-- OPDELEDE CRIMP OG TERMINALER -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Crimptang" alt="Crimptang" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Crimptang (Professionel)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at montere nye elektriske stik og terminaler professionelt.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Terminal+Sæt" alt="Terminal Sæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Terminal- og Ledningssæt</h3>
+                <p class="text-sm text-gray-600">**Formål:** Sortiment af stik, kabelsko og krympeflex til reparation af ledningsnet (forbrugsvarer).</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Batteritester" alt="Batteritester" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Batteritester</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at diagnosticere batteriets helbredstilstand (CCA og kapacitet).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori: IV. Dæk og Hjul -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">IV. Dæk og Hjul</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Dækapparat" alt="Dækapparat" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Dækapparat (Maskine)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til hurtig, sikker og skånsom afmontering og montering af dæk på fælge.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Afbalanceringsapparat" alt="Afbalanceringsapparat" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Afbalanceringsapparat</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til præcis afbalancering af hjul efter dækskift for at eliminere vibrationer.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Dækjern" alt="Dækjern Sæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Dækjern (Sæt)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Manuelt hjælpemiddel til at løsne og fjerne dæk fra fælgen.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Ventilnålværktøj" alt="Ventilnålværktøj" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Ventilnålværktøj</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at fjerne og montere ventilnålen i dækkets ventil.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Kategori: V. Bremse Service -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">V. Bremse Service</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Bremseudlufter" alt="Bremseudlufter" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Bremseudlufter (Vakuum)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at trække bremsevæsken igennem systemet og sikre fuld udluftning af luftbobler.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Bremse+kompressor" alt="Bremsekaliber kompressor" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Bremsekaliber-kompressor/spreder</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at presse bremsekaliberens stempler sikkert tilbage i huset ved skift af klodser.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori: VI. Karrosseri & Lakering -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">VI. Karrosseri & Lakering</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Slibemaskine" alt="Slibemaskine til lak" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Slibemaskine (Lak)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Forbereder plastkåber til lakering, fjerner ridser og jævner ujævnheder ud.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Polermaskine" alt="Polermaskine" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Polermaskine</h3>
+                <p class="text-sm text-gray-600">**Formål:** Genopretter lakkens glans og fjerner mindre ridser og defekter.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Lakeringspistol" alt="Lakeringspistol" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Lakeringspistol</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til påføring af primer, basislak og klarlak på reparerede kåber.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Plastiksvejser" alt="Plastiksvejser" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Plastiksvejser</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at blødgøre plast og svejse revner i plastkåber for strukturel reparation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori: VII. Værkstedsudstyr & Infrastruktur -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">VII. Værkstedsudstyr & Infrastruktur</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Løftebord" alt="Løftebord" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Hydraulisk Løftebord</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at hæve scooteren til en ergonomisk arbejdshøjde.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Kompressor" alt="Kompressor" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Kompressor</h3>
+                <p class="text-sm text-gray-600">**Formål:** Leverer trykluft til pneumatisk værktøj og lakeringsudstyr.</p>
+            </div>
+            <!-- OPDELEDE LØFTERE -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Hydraulisk+Motorlift" alt="Hydraulisk Motorlift" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Motorlift (Hydraulisk)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at understøtte og hæve/sænke motoren præcist under adskillelse fra rammen.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Motorhejs+Kran" alt="Motorhejs Kran" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Motorhejs/Kran</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til sikkert at løfte og flytte tunge motorer helt ud af rammen eller rundt i værkstedet.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Ultralydsrenser" alt="Ultralydsrenser" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Ultralydsrenser</h3>
+                <p class="text-sm text-gray-600">**Formål:** Grundig og effektiv rengøring af små præcisionsdele (f.eks. karburatorer) ved hjælp af lydbølger.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Delvasker" alt="Delvasker" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Delvasker</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til rengøring af store, olieforurenede motordele (f.eks. motorblokke).</p>
+            </div>
+            <!-- OPDELEDE BOREMASKINER -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Håndholdt+Boremaskine" alt="Håndholdt Boremaskine" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Håndholdt Boremaskine</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til generel montering, vedligeholdelse og mindre boring i værkstedet/bygningen.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Søjleboremaskine" alt="Søjleboremaskine" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Søjleboremaskine</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til at bore præcise, vinkelrette huller i metaldele (f.eks. til gevindreparation).</p>
+            </div>
+            <!-- OPDELEDE SVEJSEVÆRKER -->
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=MIG+Svejser" alt="MIG Svejser" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Svejseværk (MIG/MAG)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Hurtig og effektiv svejsning af stål (rammer, udstødning), ideel til tykkere materialer.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=TIG+Svejser" alt="TIG Svejser" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Svejseværk (TIG)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Præcisionssvejsning af aluminium og rustfrit stål (f.eks. ved custom-udstødning).
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=VVS+værktøj" alt="VVS-Værktøj" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">VVS-Værktøj</h3>
+                <p class="text-sm text-gray-600">**Formål:** Til vedligeholdelse af vand- og luftforsyning i værkstedet.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Sikkerhedsudstyr" alt="Sikkerhedsudstyr" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Sikkerhed</h3>
+                <p class="text-sm text-gray-600">**Formål:** Inkluderer førstehjælpskit, øjenskyl og brandslukkere.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Kategori: VIII. Præcisionsmåling & Kemikalier -->
+    <div class="category-card mb-8">
+        <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+            <h2 class="text-2xl font-bold">VIII. Præcisionsmåling & Kemikalier</h2>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Digital+Skydelære" alt="Digital Skydelære" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Digital Skydelære</h3>
+                <p class="text-sm text-gray-600">**Formål:** Måling af slidgrænser, rembredde og udvendige/indvendige diametre.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Mikrometer" alt="Mikrometer" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Mikrometer</h3>
+                <p class="text-sm text-gray-600">**Formål:** Ekstremt præcis måling (i tusindedele af mm) af f.eks. krumtapstappe og lejesæder.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Søgerbladsæt" alt="Søgerbladsæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Søgerbladsæt (Feeler Gauges)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Måling af meget små spillerum, især **ventilspillerum** på 4-takts motorer.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Dysemåler" alt="Dysemåler" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Dysemåler</h3>
+                <p class="text-sm text-gray-600">**Formål:** Præcis verifikation af karburatordysers diameter.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Gevindreparationssæt" alt="Gevindreparationssæt" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Gevindreparationssæt (Helicoil)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Reparation af ødelagte gevind i motorblokke eller aluminiumsdele.</p>
+            </div>
+            <div class="tool-card">
+                <img src="https://placehold.co/128x128/f3f4f6/1f2937?text=Sikring/Kemikalier" alt="Kemikalier" class="tool-image mb-4">
+                <h3 class="font-bold text-gray-800">Sikring og Kemikalier (Loctite)</h3>
+                <p class="text-sm text-gray-600">**Formål:** Sikring af bolte og lejer mod vibrationer og korrosion, og tætning af pakflader.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gemini Værktøjsrådgiver Sektion -->
+    <div class="advisor-container">
+        <h2 class="text-2xl font-bold text-blue-800 mb-4">✨ Gemini Værktøjsrådgiver</h2>
+        <p class="text-blue-700 mb-4">Stil et specifikt spørgsmål om et værktøj, en reparation eller tekniske specifikationer for din scooter. (F.eks. "Hvilken type Loctite skal jeg bruge til krumtaplejer?", "Hvordan udluftes Piaggio-bremser?")</p>
+        
+        <textarea id="advisor-prompt" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 mb-4" placeholder="Indtast dit spørgsmål her..."></textarea>
+        
+        <div class="flex items-center justify-between">
+            <button id="advisor-button" 
+                    class="flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition duration-150">
+                Få Værktøjsråd
+            </button>
+            <div id="advisor-spinner" class="loading-spinner"></div>
+        </div>
+
+        <div class="mt-6">
+            <h3 class="font-semibold text-blue-800 mb-2">Svar:</h3>
+            <div id="advisor-output" class="advisor-output">
+                Svaret fra Gemini vises her. Rådgiveren bruger Google Search for at sikre de mest opdaterede og teknisk præcise svar.
+            </div>
+            <div id="advisor-sources" class="mt-2 text-sm text-gray-600"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('advisor-button').addEventListener('click', () => {
+        const promptElement = document.getElementById('advisor-prompt');
+        const outputElement = document.getElementById('advisor-output');
+        const spinnerElement = document.getElementById('advisor-spinner');
+        const sourcesElement = document.getElementById('advisor-sources');
+        const userQuery = promptElement.value.trim();
+
+        if (userQuery === "") {
+            outputElement.innerHTML = "Indtast venligst et spørgsmål for at få rådgivning.";
+            return;
+        }
+
+        outputElement.innerHTML = "Finder teknisk rådgivning...";
+        sourcesElement.innerHTML = '';
+        spinnerElement.style.display = 'block';
+
+        const systemPrompt = "Du er en professionel, meget detaljeret og sikkerhedsfokuseret scootermekaniker og teknisk rådgiver. Dit svar skal være kortfattet (maks. 2-3 afsnit), baseret på fakta og inkludere relevant teknisk terminologi. Brug Google Search for at sikre, at alle specifikationer og procedurer er korrekte og opdaterede.";
+        
+        // --- Gemini API Call Implementation ---
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+            tools: [{ "google_search": {} }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            },
+        };
+
+        const maxRetries = 5;
+        let attempt = 0;
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function fetchWithRetry() {
+            while (attempt < maxRetries) {
+                attempt++;
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && attempt < maxRetries) {
+                            // Exponential backoff for throttling
+                            const delayTime = Math.pow(2, attempt) * 1000;
+                            await delay(delayTime);
+                            continue; 
+                        }
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        const text = candidate.content.parts[0].text;
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+                        
+                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attribution => ({
+                                    uri: attribution.web?.uri,
+                                    title: attribution.web?.title,
+                                }))
+                                .filter(source => source.uri && source.title);
+                        }
+
+                        // Update output
+                        outputElement.innerHTML = text;
+                        spinnerElement.style.display = 'none';
+
+                        if (sources.length > 0) {
+                            let sourcesHtml = '<strong>Kilder (Grounding):</strong><ul class="source-list">';
+                            sources.forEach((source, index) => {
+                                sourcesHtml += `<li><a href="${source.uri}" target="_blank" class="text-blue-500 hover:underline">${source.title}</a></li>`;
+                            });
+                            sourcesHtml += '</ul>';
+                            sourcesElement.innerHTML = sourcesHtml;
+                        } else {
+                            sourcesElement.innerHTML = 'Ingen specifikke onlinekilder fundet for dette svar.';
+                        }
+                        return;
+
+                    } else {
+                        outputElement.innerHTML = "Fejl: Kunne ikke generere et brugbart svar. Prøv en anden formulering.";
+                        spinnerElement.style.display = 'none';
+                    }
+
+                } catch (error) {
+                    // Log error but continue to retry if attempts remain
+                    if (attempt < maxRetries) {
+                        const delayTime = Math.pow(2, attempt) * 1000;
+                        await delay(delayTime);
+                    } else {
+                        outputElement.innerHTML = `Fejl: API-kald mislykkedes efter ${maxRetries} forsøg. Kontrollér netværksforbindelsen.`;
+                        spinnerElement.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        fetchWithRetry();
+    });
+</script>
+
+</body>
+</html>
